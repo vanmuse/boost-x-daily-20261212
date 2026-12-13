@@ -34,6 +34,12 @@ function loadPosts(): { raw: string; posts: string[] } {
   if (new Set(posts).size !== posts.length) {
     throw new Error("POSTS.json names the same post twice");
   }
+  // The same post can be spelled two ways (x.com and twitter.com), so
+  // compare the status ids too, not only the whole addresses.
+  const ids = (posts as string[]).map((post) => post.split("/status/")[1]);
+  if (new Set(ids).size !== ids.length) {
+    throw new Error("POSTS.json names the same post id twice");
+  }
   return { raw, posts: posts as string[] };
 }
 
